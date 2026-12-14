@@ -40,7 +40,11 @@ const acak=a=>a[Math.random()*a.length|0],kocok=a=>[...a].sort(()=>Math.random()
 const au=new Audio();
 const play=k=>{au.onended=null;au.src='suara/'+k+'.mp3';au.play().catch(()=>{})};
 let bag=[],terakhir='';
-const puji=()=>{if(!bag.length){bag=kocok(['hebat','pintar','betul','keren','dino','mantap']);if(bag[bag.length-1]==terakhir)bag.reverse()}return terakhir=bag.pop()};
+// pujian khusus sesuai jenis soal, diselingi pujian umum; tidak diulang berturut-turut
+const KHUSUS={huruf:['hurufbenar','jeli'],suku:['baca'],garis:['baca'],hitung:['hitungan'],tambah:['hitungan'],kurang:['meteorhilang','hitungan'],beda:['jeli'],pola:['polaketemu']};
+const puji=()=>{const khusus=KHUSUS[P.lv[L][1]].filter(k=>k!=terakhir);if(khusus.length&&Math.random()<.4)return terakhir=acak(khusus);
+if(!bag.length)bag=kocok(['hebat','pintar','betul','keren','dino','mantap','luarbiasa','jagoan','tepuktangan','benarlagi']);
+let i=bag.findIndex(k=>k!=terakhir&&(k!='benarlagi'||no>0));if(i<0)return terakhir='hebat';return terakhir=bag.splice(i,1)[0]};
 const t=(x,y,s,z=48,f='#14163d')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" fill="${f}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
 const kotak=(x,y,w,h,f='#ffe58a')=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="18" fill="${f}"/>`;
 // pilihan jawaban: anak boleh mengetuk atau melingkari
@@ -82,7 +86,7 @@ function keliru(){salah++;gerak('geleng');$('pesan').textContent='Ayo coba lagi!
 if(salah>=2&&Q.zona){const o=Q.zona.find(z=>z.v===Q.jawab);$('art').insertAdjacentHTML('beforeend',`<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="#22b866" stroke-width="6" stroke-dasharray="10 8"/>`)}}
 function tamat(){const s=skor==5?3:skor==4?2:0,k=P.id+L,hd=$('hadiah');tampil('hadiah');sesi++;const sesiku=sesi;
 if(s){simpan.bintang[k]=Math.max(s,simpan.bintang[k]||0);const d=acak(['🦖','🦕','🐉','🐊','🐢']);simpan.dino=[...simpan.dino,d].slice(-30);catat();
-hd.innerHTML='<div class="telur">🥚</div>';setTimeout(()=>{if(sesiku!=sesi)return;hd.firstChild.className='';hd.firstChild.style.fontSize='130px';hd.firstChild.textContent=d;pesta();gerak('lompat');play('level');au.onended=()=>{au.onended=null;play('besok')}},1600)}
+hd.innerHTML='<div class="telur">🥚</div>';setTimeout(()=>{if(sesiku!=sesi)return;hd.firstChild.className='';hd.firstChild.style.fontSize='130px';hd.firstChild.textContent=d;pesta();gerak('lompat');play('menetas');au.onended=()=>{play('level');au.onended=()=>{au.onended=null;play('bangga')}}},1600)}
 else{hd.innerHTML='<div class="telur">🥚</div><h1>Telurnya hampir menetas!</h1>';play('cobalagi')}
 hd.insertAdjacentHTML('beforeend',`<h1>${'⭐'.repeat(s)}</h1>`);
 if(s&&L<P.lv.length-1)tombol(hd,'Level berikutnya 🚀',()=>{L++;no=0;skor=0;tampil('main');baru()},'lv');
