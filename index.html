@@ -19,6 +19,9 @@ button:disabled{opacity:.4}
 #tugas{font-size:21px;margin:6px;min-height:28px}
 .kel{position:fixed;width:4px;height:4px;border-radius:2px;background:#fff;animation:kelip 2s infinite;z-index:-1}@keyframes kelip{50%{opacity:.15}}
 .telur{font-size:130px;animation:geleng .35s 4}
+.muncul svg{animation:layang 2s ease-in-out infinite;max-width:90%}
+#koleksi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.kartu{margin:0;padding:8px;background:#fffdf5}.kartu svg{max-width:100%;pointer-events:none}
+.goyang svg{animation:geleng .35s 4}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main>
@@ -33,7 +36,7 @@ button:disabled{opacity:.4}
 <p id="pesan" aria-live="polite">&nbsp;</p>
 <button id="ulang">🔊 Ulangi</button><button id="hapus">🧽 Hapus</button><button id="mik" hidden>🎤 Jawab</button><button id="pulang">🏠 Menu</button></section>
 <section id="hadiah" hidden></section>
-</main><script>
+</main><script src="dino.js"></script><script>
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');
 for(let i=0;i<40;i++){const e=document.createElement('span');e.className='kel';e.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:-${Math.random()*2}s`;document.body.appendChild(e)}
 const acak=a=>a[Math.random()*a.length|0],kocok=a=>[...a].sort(()=>Math.random()-.5),angka=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -91,7 +94,7 @@ const tampil=id=>['menu','main','hadiah'].forEach(k=>$(k).hidden=k!=id);
 function tombol(wadah,isi,aksi,kelas,warna){const b=document.createElement('button');b.className=kelas;b.innerHTML=isi;if(warna)b.style.background=warna;b.onclick=aksi;wadah.appendChild(b);return b}
 function beranda(){sesi++;au.pause();au.onended=null;tampil('menu');const m=$('menu');m.innerHTML='';
 PLANET.forEach((p,i)=>tombol(m,`<i>${p.ikon}</i><span>${p.nama}</span>`,()=>daftar(p,true),'planet',p.warna).style.animationDelay=-i+'s');
-tombol(m,`🥚 Kandang Dino (${simpan.dino.length})`,()=>{tampil('hadiah');$('hadiah').innerHTML=`<p style="font-size:44px">${simpan.dino.join(' ')||'Belum ada. Ayo tetaskan telur!'}</p>`;tombol($('hadiah'),'🏠 Menu',beranda,'')},'lv')}
+tombol(m,`🥚 Koleksi Dinoku (${punya().length}/8)`,album,'lv')}
 function daftar(p,sapa){sesi++;P=p;au.onended=null;if(sapa)play('halo');tampil('menu');const m=$('menu');m.innerHTML=`<h1>${p.ikon} ${p.nama}</h1>`;
 p.lv.forEach((l,i)=>{const buka=simpan.bebas||i==0||(simpan.bintang[p.id+(i-1)]||0)>0,s=simpan.bintang[p.id+i]||0;tombol(m,`${buka?'':'🔒 '}Level ${i+1}: ${l[0]} ${'⭐'.repeat(s)}`,()=>{L=i;no=0;skor=0;tampil('main');baru()},'lv').disabled=!buka});
 tombol(m,'🏠 Menu',beranda,'')}
@@ -104,8 +107,7 @@ const s=sesi;let jalan=false;const go=()=>{if(jalan||s!=sesi)return;jalan=true;a
 function keliru(){salah++;gerak('geleng');$('pesan').textContent='Ayo coba lagi!';play(acak(['cobalagi','pelan']));
 if(salah>=2&&Q.zona){const o=Q.zona.find(z=>z.v===Q.jawab);$('art').insertAdjacentHTML('beforeend',`<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="#22b866" stroke-width="6" stroke-dasharray="10 8"/>`)}}
 function tamat(){const s=skor==5?3:skor==4?2:0,k=P.id+L,hd=$('hadiah');tampil('hadiah');sesi++;const sesiku=sesi;
-if(s){simpan.bintang[k]=Math.max(s,simpan.bintang[k]||0);const d=acak(['🦖','🦕','🐉','🐊','🐢']);simpan.dino=[...simpan.dino,d].slice(-30);catat();
-hd.innerHTML='<div class="telur">🥚</div>';setTimeout(()=>{if(sesiku!=sesi)return;hd.firstChild.className='';hd.firstChild.style.fontSize='130px';hd.firstChild.textContent=d;pesta();gerak('lompat');play('menetas');au.onended=()=>{play('level');au.onended=()=>{au.onended=null;play('amaaba')}}},1600)}
+if(s){simpan.bintang[k]=Math.max(s,simpan.bintang[k]||0);catat();tetaskan(hd,['level','amaaba'])}
 else{hd.innerHTML='<div class="telur">🥚</div><h1>Telurnya hampir menetas!</h1>';play('cobalagi')}
 hd.insertAdjacentHTML('beforeend',`<h1>${'⭐'.repeat(s)}</h1>`);
 if(s&&L<P.lv.length-1)tombol(hd,'Level berikutnya 🚀',()=>{L++;no=0;skor=0;tampil('main');baru()},'lv');

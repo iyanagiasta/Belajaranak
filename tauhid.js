@@ -27,9 +27,9 @@ const pujian=()=>acak(['alhamdulillah','masyaallah','barakallah']);
 const baruAsli=baru;
 baru=function(){sibuk=false;baruAsli();const tauhid=P.id=='tauhid';$('hapus').hidden=tauhid;if(!tauhid)return;const n=jumlah();$('jalan').textContent='🚀'.repeat(no+1)+'▫️'.repeat(n-no-1);bimbing()};
 function lanjut(){const s=sesi;setTimeout(()=>{if(s!=sesi)return;++no<jumlah()?baru():akhir()},900)}
-function akhir(){sesi++;const k=P.id+L;simpan.bintang[k]=3;catat();tampil('hadiah');const hd=$('hadiah');hd.innerHTML='<p style="font-size:110px;margin:10px">🕌</p><h1>Alhamdulillah!</h1>';
+function akhir(){sesi++;const k=P.id+L;simpan.bintang[k]=3;catat();tampil('hadiah');const hd=$('hadiah');hd.innerHTML='<h1>Alhamdulillah!</h1><div></div>';const kandang=hd.lastChild;
 const ulang=()=>{no=0;skor=0;tampil('main');baru()};
-if(L<P.lv.length-1)tombol(hd,'Level berikutnya 🚀',()=>{L++;ulang()},'lv');tombol(hd,'Main lagi 🔁',ulang,'lv');tombol(hd,'🏠 Menu',beranda,'lv');rangkai(['alhamdulillah','amaaba'])}
+if(L<P.lv.length-1)tombol(hd,'Level berikutnya 🚀',()=>{L++;ulang()},'lv');tombol(hd,'Main lagi 🔁',ulang,'lv');tombol(hd,'🏠 Menu',beranda,'lv');tetaskan(kandang,['alhamdulillah','amaaba'])}
 function ketuk(p){if(selesai||sibuk)return;const o=Q.zona.find(z=>Math.abs(p[0]-z.x)<62&&Math.abs(p[1]-z.y)<(Q.urut?66:46));if(!o)return;
 if(o.v!==(Q.urut?Q.ke:Q.jawab)){if(Q.urut&&o.v<Q.ke)return;salah++;gerak('geleng');$('pesan').textContent='Ayo coba lagi!';play('cobalagi');if(salah>=2)lingkar(Q.zona.find(z=>z.v===(Q.urut?Q.ke:Q.jawab)));return}
 sibuk=true;salah=0;gerak('lompat');$('pesan').textContent='Alhamdulillah, benar!';
